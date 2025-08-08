@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package types.containerd.io.opencontainers.runtime_spec.v1;
+
+option go_package = "containerd-rest-proxy/protos/types/containerd/io/opencontainers/runtime_spec/v1;oci";
+
+// Root contains information about the container's root filesystem
+message Root {
+  string path = 1;
+  bool readonly = 2;
+}
+
+// User specifies user information for the process
+message User {
+  uint32 uid = 1;
+  uint32 gid = 2;
+  repeated uint32 additional_gids = 3;
+}
+
+// Process contains information to start a specific application
+message Process {
+  bool terminal = 1;
+  User user = 2;
+  repeated string args = 3;
+  repeated string env = 4;
+  string cwd = 5;
+}
+
+// Mount specifies a mount for a container
+message Mount {
+  string destination = 1;
+  string type = 2;
+  string source = 3;
+  repeated string options = 4;
+}
+
+// LinuxNamespace represents Linux namespaces
+message LinuxNamespace {
+  string type = 1;
+  string path = 2;
+}
+
+// LinuxDeviceCgroup represents device rules for the cgroup
+message LinuxDeviceCgroup {
+  bool allow = 1;
+  string access = 2;
+}
+
+// LinuxResources represents resources for Linux container
+message LinuxResources {
+  repeated LinuxDeviceCgroup devices = 1;
+}
+
+// Linux contains platform-specific configuration for Linux based containers
+message Linux {
+  repeated LinuxNamespace namespaces = 1;
+  LinuxResources resources = 2;
+}
+
+// Spec is the base configuration for the container
+message Spec {
+  string ociVersion = 1;
+  Process process = 2;
+  Root root = 3;
+  repeated Mount mounts = 4;
+  Linux linux = 5;
+}
